@@ -1,0 +1,17 @@
+# Exclude all raw CSV files (MIMIC‑III data is large and restricted)
+*.csv
+*.CSV
+
+# Exclude large numpy matrix files
+*.npy
+*.npy.bak
+
+# Exclude pickle files (optional – they are small but can be regenerated)
+*.pkl
+
+# Exclude Python cache
+__pycache__/
+*.pyc
+
+# Exclude model checkpoint (optional, can be regenerated)
+model.pt

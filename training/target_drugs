@@ -1,0 +1,30 @@
+# save as debug_check.py in your project root and run it
+import pickle, numpy as np
+
+with open("data/val_sequences.pkl",  "rb") as f: val_seq   = pickle.load(f)
+with open("data/train_sequences.pkl","rb") as f: train_seq = pickle.load(f)
+with open("data/drug_vocab.pkl",     "rb") as f: drug_vocab= pickle.load(f)
+
+print("=== Drug vocab type:", type(drug_vocab))
+print("=== Drug vocab size:", len(drug_vocab))
+
+# Check a few samples
+for i, s in enumerate(val_seq[:3]):
+    print(f"\n--- Val sample {i} ---")
+    print("  Keys:", list(s.keys()))
+    print("  target_drugs:", s["target_drugs"][:10], "... len:", len(s["target_drugs"]))
+    print("  history length:", len(s["history"]))
+    if s["history"]:
+        v = s["history"][0]
+        print("  visit[0] keys:", list(v.keys()))
+        print("  visit[0] diag[:5]:", v["diag"][:5])
+        print("  visit[0] drugs[:5]:", v["drugs"][:5])
+
+drug_counts = [len(s["target_drugs"]) for s in val_seq]
+print("\n=== Target drug count stats ===")
+print("  Mean:",  round(np.mean(drug_counts), 2))
+print("  Median:",np.median(drug_counts))
+print("  Max:",   np.max(drug_counts))
+print("  Min:",   np.min(drug_counts))
+print("  >10 drugs:", sum(c > 10 for c in drug_counts), "samples")
+print("  >50 drugs:", sum(c > 50 for c in drug_counts), "samples")
